@@ -1,0 +1,305 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>PrepOrbit Resume Analyzer</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:#050816;
+color:white;
+overflow-x:hidden;
+}
+
+.glass{
+background:rgba(255,255,255,0.05);
+backdrop-filter:blur(20px);
+border:1px solid rgba(255,255,255,0.08);
+}
+
+.gradient-text{
+background:linear-gradient(to right,#60a5fa,#a855f7);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.card{
+transition:.4s;
+}
+
+.card:hover{
+transform:translateY(-6px);
+}
+
+.circle{
+width:220px;
+height:220px;
+border-radius:50%;
+background:conic-gradient(
+#3b82f6 0% 84%,
+rgba(255,255,255,0.08) 84% 100%
+);
+display:flex;
+align-items:center;
+justify-content:center;
+}
+
+.circle-inner{
+width:170px;
+height:170px;
+border-radius:50%;
+background:#050816;
+display:flex;
+align-items:center;
+justify-content:center;
+flex-direction:column;
+}
+
+.upload-box{
+border:2px dashed rgba(255,255,255,0.15);
+transition:.3s;
+}
+
+.upload-box:hover{
+border-color:#3b82f6;
+background:rgba(59,130,246,.05);
+}
+
+</style>
+
+</head>
+<body>
+
+<div class="max-w-7xl mx-auto p-8">
+
+<nav class="glass rounded-3xl p-5 mb-10">
+
+<div class="flex justify-between items-center flex-wrap gap-4">
+
+<h1 class="text-4xl font-black gradient-text">
+PrepOrbit
+</h1>
+
+<div class="flex gap-4 flex-wrap">
+
+<a href="/dashboard/" class="px-5 py-3 rounded-xl hover:bg-white/10">
+Dashboard
+</a>
+
+<a href="/profile/" class="px-5 py-3 rounded-xl hover:bg-white/10">
+Profile
+</a>
+
+<a href="/roadmap/" class="px-5 py-3 rounded-xl hover:bg-white/10">
+Roadmap
+</a>
+
+<a href="/resume/" class="px-5 py-3 rounded-xl bg-blue-500/20 text-blue-400">
+Resume Analyzer
+</a>
+
+<a href="/" class="px-5 py-3 rounded-xl bg-red-500/20 text-red-400">
+Logout
+</a>
+
+</div>
+
+</div>
+
+</nav>
+
+<h1 class="text-5xl font-black">
+Resume
+<span class="gradient-text">
+Analyzer
+</span>
+</h1>
+
+<p class="text-gray-400 mt-3 text-lg">
+Optimize your resume and improve ATS compatibility.
+</p>
+
+<div class="grid lg:grid-cols-3 gap-8 mt-12">
+
+<div class="lg:col-span-2">
+
+<div class="glass rounded-3xl p-10 card">
+
+<h2 class="text-3xl font-bold mb-8">
+Upload Resume
+</h2>
+
+<div class="upload-box rounded-3xl p-16 text-center">
+
+<div class="text-7xl mb-5">
+📄
+</div>
+
+<h3 class="text-2xl font-semibold">
+Drag & Drop Resume
+</h3>
+
+<p class="text-gray-400 mt-3">
+PDF, DOCX Supported
+</p>
+
+<input type="file" class="mt-8">
+
+</div>
+
+<button class="mt-8 bg-blue-500 hover:bg-blue-600 px-8 py-4 rounded-2xl font-semibold">
+Analyze Resume
+</button>
+
+</div>
+
+<div class="glass rounded-3xl p-10 mt-8">
+
+<h2 class="text-3xl font-bold mb-8">
+AI Suggestions
+</h2>
+
+<div class="space-y-5">
+
+<div class="bg-black/20 p-5 rounded-2xl">
+✅ Add AWS Certification
+</div>
+
+<div class="bg-black/20 p-5 rounded-2xl">
+✅ Include Docker Projects
+</div>
+
+<div class="bg-black/20 p-5 rounded-2xl">
+⚠ Add More Industry Keywords
+</div>
+
+<div class="bg-black/20 p-5 rounded-2xl">
+🚀 Improve Quantifiable Achievements
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<div>
+
+<div class="glass rounded-3xl p-8 text-center">
+
+<h2 class="text-2xl font-bold mb-8">
+ATS Score
+</h2>
+
+<div class="circle mx-auto">
+
+<div class="circle-inner">
+
+<h1 class="text-6xl font-black text-blue-400">
+84%
+</h1>
+
+<p class="text-gray-400">
+Match
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="glass rounded-3xl p-8 mt-8">
+
+<h2 class="text-2xl font-bold mb-6">
+Skills Match
+</h2>
+
+<div class="space-y-5">
+
+<div>
+<div class="flex justify-between">
+<span>Python</span>
+<span>95%</span>
+</div>
+<div class="w-full h-3 bg-gray-800 rounded-full mt-2">
+<div class="h-3 w-[95%] bg-blue-500 rounded-full"></div>
+</div>
+</div>
+
+<div>
+<div class="flex justify-between">
+<span>Django</span>
+<span>88%</span>
+</div>
+<div class="w-full h-3 bg-gray-800 rounded-full mt-2">
+<div class="h-3 w-[88%] bg-green-500 rounded-full"></div>
+</div>
+</div>
+
+<div>
+<div class="flex justify-between">
+<span>SQL</span>
+<span>80%</span>
+</div>
+<div class="w-full h-3 bg-gray-800 rounded-full mt-2">
+<div class="h-3 w-[80%] bg-purple-500 rounded-full"></div>
+</div>
+</div>
+
+</div>
+
+</div>
+
+<div class="glass rounded-3xl p-8 mt-8">
+
+<h2 class="text-2xl font-bold mb-5">
+Missing Keywords
+</h2>
+
+<div class="flex flex-wrap gap-3">
+
+<span class="bg-red-500/20 text-red-400 px-4 py-2 rounded-xl">
+AWS
+</span>
+
+<span class="bg-red-500/20 text-red-400 px-4 py-2 rounded-xl">
+Docker
+</span>
+
+<span class="bg-red-500/20 text-red-400 px-4 py-2 rounded-xl">
+CI/CD
+</span>
+
+<span class="bg-red-500/20 text-red-400 px-4 py-2 rounded-xl">
+Microservices
+</span>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</body>
+</html>
+```

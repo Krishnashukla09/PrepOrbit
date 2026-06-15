@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Register - PrepOrbit</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-[#050816] min-h-screen flex justify-center items-center text-white px-6">
+
+    <div class="bg-white/5 backdrop-blur-lg border border-gray-700 p-10 rounded-3xl w-full max-w-md">
+
+        <h1 class="text-4xl font-bold text-center text-blue-400 mb-8">
+            Create Account
+        </h1>
+
+        <form method="POST" class="space-y-6">
+            {% csrf_token %}
+
+            <input type="text"
+                   name="username"
+                   placeholder="Username"
+                   class="w-full p-4 rounded-xl bg-black/40 border border-gray-700 focus:outline-none">
+
+            <input type="password"
+                   name="password"
+                   placeholder="Password"
+                   class="w-full p-4 rounded-xl bg-black/40 border border-gray-700 focus:outline-none">
+
+            <button type="submit"
+                    class="w-full bg-blue-500 hover:bg-blue-600 py-4 rounded-xl font-bold text-lg">
+                Register
+            </button>
+
+        </form>
+
+    </div>
+
+</body>
+</html>

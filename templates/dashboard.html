@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PrepOrbit Dashboard</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Poppins',sans-serif;
+        }
+
+        body{
+            background:#040816;
+            color:white;
+            overflow-x:hidden;
+        }
+
+        .glass{
+            background:rgba(255,255,255,0.05);
+            backdrop-filter:blur(18px);
+            border:1px solid rgba(255,255,255,0.08);
+        }
+
+        .sidebar{
+            background:rgba(7,10,25,0.96);
+            border-right:1px solid rgba(255,255,255,0.08);
+            backdrop-filter:blur(20px);
+        }
+
+        .sidebar-link{
+            transition:0.3s;
+        }
+
+        .sidebar-link:hover{
+            background:rgba(59,130,246,0.15);
+            transform:translateX(5px);
+            color:#60a5fa;
+        }
+
+        .gradient-text{
+            background:linear-gradient(to right,#60a5fa,#a855f7);
+            -webkit-background-clip:text;
+            -webkit-text-fill-color:transparent;
+        }
+
+        .card-hover{
+            transition:0.4s;
+        }
+
+        .card-hover:hover{
+            transform:translateY(-8px);
+            box-shadow:0 0 35px rgba(59,130,246,0.18);
+        }
+
+        .bg-blur{
+            position:absolute;
+            width:400px;
+            height:400px;
+            border-radius:50%;
+            filter:blur(160px);
+            opacity:0.15;
+            z-index:-1;
+        }
+
+        .floating{
+            animation:float 5s ease-in-out infinite;
+        }
+
+        @keyframes float{
+
+            0%{
+                transform:translateY(0px);
+            }
+
+            50%{
+                transform:translateY(-12px);
+            }
+
+            100%{
+                transform:translateY(0px);
+            }
+
+        }
+
+        .circle{
+            width:180px;
+            height:180px;
+            border-radius:50%;
+            background:conic-gradient(
+                #3b82f6 0% 82%,
+                rgba(255,255,255,0.08) 82% 100%
+            );
+
+            display:flex;
+            justify-content:center;
+            align-items:center;
+        }
+
+        .circle-inner{
+            width:140px;
+            height:140px;
+            border-radius:50%;
+            background:#050816;
+
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            flex-direction:column;
+        }
+
+    </style>
+
+</head>
+
+<body><!-- BLURS -->
+
+<div class="bg-blur bg-blue-500 top-0 left-0"></div>
+<div class="bg-blur bg-purple-500 bottom-0 right-0"></div>
+
+<div class="flex min-h-screen">
+
+    <!-- SIDEBAR -->
+
+    <aside class="w-80 sidebar hidden lg:block p-8">
+
+        <!-- LOGO -->
+
+        <div class="flex items-center gap-4">
+
+            <div class="w-16 h-16 rounded-2xl bg-blue-500 flex items-center justify-center text-3xl font-black shadow-lg">
+                P
+            </div>
+
+            <div>
+
+                <h1 class="text-3xl font-black gradient-text">
+                    PrepOrbit
+                </h1>
+
+                <p class="text-gray-400 text-sm">
+                    Personalized AI Career Assistant
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- MENU -->
+
+        <div class="mt-16 space-y-3">
+
+            <a href="/dashboard/"
+                class="sidebar-link flex items-center gap-4 px-6 py-4 rounded-2xl bg-blue-500/10">
+
+                <span class="text-2xl">🏠</span>
+                <span class="text-lg font-medium">Dashboard</span>
+
+            </a>
+
+            <a href="/resume/"
+                class="sidebar-link flex items-center gap-4 px-6 py-4 rounded-2xl">
+
+                <span class="text-2xl">📄</span>
+                <span class="text-lg font-medium">Resume Analyzer</span>
+
+            </a>
+
+            <a href="/roadmap/"
+                class="sidebar-link flex items-center gap-4 px-6 py-4 rounded-2xl">
+
+                <span class="text-2xl">🎤</span>
+                <span class="text-lg font-medium">Mock Interview</span>
+
+            </a>
+
+            <a href="/roadmap/"
+                class="sidebar-link flex items-center gap-4 px-6 py-4 rounded-2xl">
+
+                <span class="text-2xl">🤖</span>
+                <span class="text-lg font-medium">AI Assistant</span>
+
+            </a>
+
+            <a href="/roadmap/"
+                class="sidebar-link flex items-center gap-4 px-6 py-4 rounded-2xl">
+
+                <span class="text-2xl">📚</span>
+                <span class="text-lg font-medium">Learning Path</span>
+
+            </a>
+
+            <a href="/profile/"
+                class="sidebar-link flex items-center gap-4 px-6 py-4 rounded-2xl">
+
+                <span class="text-2xl">👤</span>
+                <span class="text-lg font-medium">Profile</span>
+
+            </a>
+
+        </div>
+
+        <!-- QUICK STATS -->
+
+        <div class="glass rounded-3xl p-5 mt-12">
+
+            <h3 class="font-bold text-lg mb-4">
+                Today's Progress
+            </h3>
+
+            <div class="space-y-4">
+
+                <div>
+                    <div class="flex justify-between text-sm mb-2">
+                        <span>Resume Score</span>
+                        <span>82%</span>
+                    </div>
+                    <div class="w-full h-2 bg-gray-800 rounded-full">
+                        <div class="h-2 bg-blue-500 rounded-full w-[82%]"></div>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="flex justify-between text-sm mb-2">
+                        <span>Roadmap</span>
+                        <span>67%</span>
+                    </div>
+                    <div class="w-full h-2 bg-gray-800 rounded-full">
+                        <div class="h-2 bg-purple-500 rounded-full w-[67%]"></div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- USER CARD -->
+
+        <div class="glass rounded-3xl p-6 mt-10">
+
+            <div class="flex items-center gap-4">
+
+                <div
+                    class="w-16 h-16 rounded-full bg-gradient-to-r from-blue-500 to-purple-500 flex items-center justify-center text-xl font-bold">
+                    KS
+                </div>
+
+                <div>
+
+                    <h2 class="text-xl font-bold">
+                        Krishna
+                    </h2>
+
+                    <p class="text-gray-400">
+                        Full Stack Developer
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="mt-5 grid grid-cols-2 gap-3 text-center">
+
+                <div class="glass rounded-xl py-3">
+                    <h3 class="font-bold text-blue-400">
+                        82%
+                    </h3>
+                    <p class="text-xs text-gray-400">
+                        ATS
+                    </p>
+                </div>
+
+                <div class="glass rounded-xl py-3">
+                    <h3 class="font-bold text-green-400">
+                        12
+                    </h3>
+                    <p class="text-xs text-gray-400">
+                        Streak
+                    </p>
+                </div>
+
+            </div>
+
+            <a href="/profile/"
+                class="block text-center mt-6 py-3 rounded-2xl bg-purple-500 hover:bg-purple-600 transition font-semibold">
+                View Profile
+            </a>
+
+            <a href="/"
+                class="block text-center mt-3 py-3 rounded-2xl bg-red-500 hover:bg-red-600 transition font-semibold">
+                Logout
+            </a>
+
+        </div>
+
+    </aside>
+
+    <!-- MAIN -->
+
+    <main class="flex-1 p-8 lg:p-12">
+
+            <!-- TOP -->
+
+            <div class="flex flex-col lg:flex-row justify-between lg:items-center gap-8">
+
+                <div>
+
+                    <h1 class="text-5xl font-black leading-tight">
+
+                        Welcome Back,
+                        <span class="gradient-text">
+                            Krishna 🚀
+                        </span>
+
+                    </h1>
+
+                    <p class="text-gray-400 mt-4 text-lg">
+                        Track your growth, optimize your resume and crack your dream placement.
+                    </p>
+
+                </div>
+
+                <!-- SEARCH -->
+
+                <div class="glass rounded-2xl px-6 py-4 flex items-center gap-4">
+
+                    <span class="text-xl">🔍</span>
+
+                    <input type="text"
+                        placeholder="Search..."
+                        class="bg-transparent outline-none text-white w-64">
+
+                </div>
+
+            </div>
+
+            <!-- STATS -->
+
+            <div class="grid md:grid-cols-2 xl:grid-cols-4 gap-8 mt-14">
+
+                <div class="glass rounded-3xl p-8 card-hover">
+
+                    <div class="flex justify-between items-center">
+
+                        <div>
+
+                            <p class="text-gray-400">
+                                ATS Score
+                            </p>
+
+                            <h2 class="text-5xl font-black mt-4">
+                                82%
+                            </h2>
+
+                        </div>
+
+                        <div class="text-5xl">
+                            📄
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="glass rounded-3xl p-8 card-hover">
+
+                    <div class="flex justify-between items-center">
+
+                        <div>
+
+                            <p class="text-gray-400">
+                                Interview Score
+                            </p>
+
+                            <h2 class="text-5xl font-black mt-4">
+                                91%
+                            </h2>
+
+                        </div>
+
+                        <div class="text-5xl">
+                            🎯
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="glass rounded-3xl p-8 card-hover">
+
+                    <div class="flex justify-between items-center">
+
+                        <div>
+
+                            <p class="text-gray-400">
+                                Skills Learned
+                            </p>
+
+                            <h2 class="text-5xl font-black mt-4">
+                                48
+                            </h2>
+
+                        </div>
+
+                        <div class="text-5xl">
+                            🚀
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="glass rounded-3xl p-8 card-hover">
+
+                    <div class="flex justify-between items-center">
+
+                        <div>
+
+                            <p class="text-gray-400">
+                                XP Points
+                            </p>
+
+                            <h2 class="text-5xl font-black mt-4">
+                                1240
+                            </h2>
+
+                        </div>
+
+                        <div class="text-5xl">
+                            🏆
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- MAIN GRID -->
+
+            <div class="grid xl:grid-cols-3 gap-10 mt-14">
+
+                <!-- LEFT -->
+
+                <div class="xl:col-span-2 space-y-10">
+
+                    <!-- ATS -->
+
+                    <div class="glass rounded-3xl p-10 card-hover">
+
+                        <div class="flex flex-col lg:flex-row justify-between items-center gap-10">
+
+                            <div>
+
+                                <h2 class="text-4xl font-black">
+                                    Resume Performance
+                                </h2>
+
+                                <p class="text-gray-400 mt-4 text-lg leading-relaxed max-w-xl">
+
+                                    Your resume is optimized for modern ATS systems.
+                                    Add cloud computing and DevOps projects to increase recruiter reach.
+
+                                </p>
+
+                                <button class="mt-8 px-8 py-4 rounded-2xl bg-blue-500 hover:bg-blue-600 transition font-semibold">
+                                    Improve Resume
+                                </button>
+
+                            </div>
+
+                            <div class="circle">
+
+                                <div class="circle-inner">
+
+                                    <h2 class="text-5xl font-black text-blue-400">
+                                        82%
+                                    </h2>
+
+                                    <p class="text-gray-400 mt-2">
+                                        ATS Match
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- GITHUB STYLE ACTIVITY -->
+
+                    <div class="glass rounded-3xl p-10 card-hover">
+
+                        <div class="flex justify-between items-center flex-wrap gap-4">
+
+                            <div>
+
+                                <h2 class="text-3xl font-black">
+                                    Coding Activity
+                                </h2>
+
+                                <p class="text-gray-400 mt-2">
+                                    Daily coding consistency and contribution graph
+                                </p>
+
+                            </div>
+
+                            <div class="text-green-400 font-semibold">
+                                764 Contributions
+                            </div>
+
+                        </div>
+
+                        <!-- MONTHS -->
+
+                        <div class="flex justify-between text-gray-500 text-sm mt-10 mb-4 px-2 min-w-max">
+
+                            <span>Aug</span>
+                            <span>Sep</span>
+                            <span>Oct</span>
+                            <span>Nov</span>
+                            <span>Dec</span>
+                            <span>Jan</span>
+                            <span>Feb</span>
+                            <span>Mar</span>
+                            <span>Apr</span>
+                            <span>May</span>
+                            <span>Jun</span>
+                            <span>Jul</span>
+                           
+                        </div>
+
+                        <!-- GRID -->
+
+                        <div class="overflow-x-auto">
+
+                            <div class="flex gap-2 min-w-max">
+
+                                <!-- 20 columns -->
+
+                                <!-- REPEAT BLOCK -->
+
+                                <!-- COLUMN -->
+
+                                <script>
+
+                                    for(let i=0;i<50;i++){
+
+                                        document.write(`
+                                        
+                                        <div class="grid grid-rows-7 gap-2">
+
+                                            <div class="w-5 h-5 rounded bg-[#161b27]"></div>
+                                            <div class="w-5 h-5 rounded bg-[#0e4429]"></div>
+                                            <div class="w-5 h-5 rounded bg-[#006d32]"></div>
+                                            <div class="w-5 h-5 rounded bg-[#26a641]"></div>
+                                            <div class="w-5 h-5 rounded bg-[#39d355]"></div>
+                                            <div class="w-5 h-5 rounded bg-[#006d32]"></div>
+                                            <div class="w-5 h-5 rounded bg-[#0e4429]"></div>
+
+                                        </div>
+
+                                        `);
+
+                                    }
+
+                                </script>
+
+                            </div>
+
+                        </div>
+
+                        <!-- LEGEND -->
+
+                        <div class="flex justify-end items-center gap-3 mt-8 text-sm text-gray-400">
+
+                            <span>Less</span>
+
+                            <div class="w-4 h-4 rounded bg-[#161b22]"></div>
+                            <div class="w-4 h-4 rounded bg-[#0e4429]"></div>
+                            <div class="w-4 h-4 rounded bg-[#006d32]"></div>
+                            <div class="w-4 h-4 rounded bg-[#26a641]"></div>
+                            <div class="w-4 h-4 rounded bg-[#39d353]"></div>
+
+                            <span>More</span>
+
+                        </div>
+
+                    </div>
+
+                    <!-- RECENT -->
+
+                    <div class="glass rounded-3xl p-10 card-hover">
+
+                        <h2 class="text-3xl font-black">
+                            Recent Achievements
+                        </h2>
+
+                        <div class="space-y-6 mt-10">
+
+                            <div class="flex justify-between items-center p-5 rounded-2xl bg-black/20">
+
+                                <div class="flex items-center gap-4">
+
+                                    <div class="text-3xl">
+                                        🏆
+                                    </div>
+
+                                    <div>
+
+                                        <h3 class="font-semibold text-lg">
+                                            Resume Optimized
+                                        </h3>
+
+                                        <p class="text-gray-400 text-sm">
+                                            ATS score increased by 12%
+                                        </p>
+
+                                    </div>
+
+                                </div>
+
+                                <span class="text-blue-400">
+                                    Today
+                                </span>
+
+                            </div>
+
+                            <div class="flex justify-between items-center p-5 rounded-2xl bg-black/20">
+
+                                <div class="flex items-center gap-4">
+
+                                    <div class="text-3xl">
+                                        🚀
+                                    </div>
+
+                                    <div>
+
+                                        <h3 class="font-semibold text-lg">
+                                            Python Completed
+                                        </h3>
+
+                                        <p class="text-gray-400 text-sm">
+                                            Advanced Python roadmap completed
+                                        </p>
+
+                                    </div>
+
+                                </div>
+
+                                <span class="text-green-400">
+                                    Yesterday
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- RIGHT -->
+
+                <div class="space-y-10">
+
+                    <!-- AI -->
+
+                    <div class="glass rounded-3xl p-8 floating">
+
+                        <div class="flex items-center gap-4">
+
+                            <div class="w-16 h-16 rounded-full bg-gradient-to-r from-blue-500 to-purple-500 flex items-center justify-center text-3xl">
+                                🤖
+                            </div>
+
+                            <div>
+
+                                <h2 class="text-2xl font-bold">
+                                    AI Assistant
+                                </h2>
+
+                                <p class="text-gray-400">
+                                    Online
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                        <div class="mt-8 p-5 rounded-2xl bg-black/30 border border-gray-800">
+
+                            <p class="text-gray-300 leading-relaxed">
+
+                                Add AWS + Docker projects and improve your LinkedIn profile for better placement opportunities.
+
+                            </p>
+
+                        </div>
+
+                        <button class="w-full mt-6 py-4 rounded-2xl bg-blue-500 hover:bg-blue-600 transition font-semibold">
+                            Ask Assistant
+                        </button>
+
+                    </div>
+
+                    <!-- SKILLS -->
+
+                    <div class="glass rounded-3xl p-8">
+
+                        <h2 class="text-3xl font-black mb-8">
+                            Top Skills
+                        </h2>
+
+                        <div class="space-y-6">
+
+                            <div>
+
+                                <div class="flex justify-between mb-2">
+
+                                    <span>Python</span>
+                                    <span>90%</span>
+
+                                </div>
+
+                                <div class="w-full h-3 bg-gray-800 rounded-full">
+
+                                    <div class="h-3 w-[90%] rounded-full bg-blue-500"></div>
+
+                                </div>
+
+                            </div>
+
+                            <div>
+
+                                <div class="flex justify-between mb-2">
+
+                                    <span>Django</span>
+                                    <span>84%</span>
+
+                                </div>
+
+                                <div class="w-full h-3 bg-gray-800 rounded-full">
+
+                                    <div class="h-3 w-[84%] rounded-full bg-green-500"></div>
+
+                                </div>
+
+                            </div>
+
+                            <div>
+
+                                <div class="flex justify-between mb-2">
+
+                                    <span>JavaScript</span>
+                                    <span>72%</span>
+
+                                </div>
+
+                                <div class="w-full h-3 bg-gray-800 rounded-full">
+
+                                    <div class="h-3 w-[72%] rounded-full bg-yellow-500"></div>
+
+                                </div>
+
+                            </div>
+
+                            <div>
+
+                                <div class="flex justify-between mb-2">
+
+                                    <span>React</span>
+                                    <span>60%</span>
+
+                                </div>
+
+                                <div class="w-full h-3 bg-gray-800 rounded-full">
+
+                                    <div class="h-3 w-[60%] rounded-full bg-purple-500"></div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- STREAK -->
+
+                    <div class="glass rounded-3xl p-8 text-center">
+
+                        <h2 class="text-3xl font-black">
+                            Daily Streak 🔥
+                        </h2>
+
+                        <h1 class="text-7xl font-black text-orange-400 mt-8">
+                            12
+                        </h1>
+
+                        <p class="text-gray-400 mt-3">
+                            Days Active
+                        </p>
+
+                    </div>
+
+                    <!-- PROFILE -->
+
+                    <div class="glass rounded-3xl p-8 text-center">
+
+                        <div class="w-28 h-28 mx-auto rounded-full bg-blue-500"></div>
+
+                        <h2 class="text-2xl font-bold mt-6">
+                            Krishna Shukla
+                        </h2>
+
+                        <p class="text-gray-400 mt-2">
+                            B.Tech CSE Student
+                        </p>
+
+                        <button class="mt-8 px-8 py-4 rounded-2xl bg-purple-500 hover:bg-purple-600 transition font-semibold">
+                            Edit Profile
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </main>
+
+    </div>
+
+</body>
+
+</html>

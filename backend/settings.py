@@ -41,6 +41,8 @@ INSTALLED_APPS = [
     'accounts',
     'resume_analyzer',
     'dashboard',
+    'users',
+    'analyzer',
 ]
 
 MIDDLEWARE = [

@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PrepOrbit Roadmap</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Poppins',sans-serif;
+        }
+
+        body{
+            background:#040816;
+            color:white;
+            overflow-x:hidden;
+        }
+
+        .glass{
+            background:rgba(255,255,255,0.05);
+            backdrop-filter:blur(18px);
+            border:1px solid rgba(255,255,255,0.08);
+        }
+
+        .gradient-text{
+            background:linear-gradient(to right,#60a5fa,#a855f7);
+            -webkit-background-clip:text;
+            -webkit-text-fill-color:transparent;
+        }
+
+        .card-hover{
+            transition:0.4s;
+        }
+
+        .card-hover:hover{
+            transform:translateY(-8px);
+            box-shadow:0 0 35px rgba(59,130,246,0.18);
+        }
+
+        .bg-blur{
+            position:absolute;
+            width:400px;
+            height:400px;
+            border-radius:50%;
+            filter:blur(160px);
+            opacity:0.15;
+            z-index:-1;
+        }
+
+        .timeline::before{
+            content:'';
+            position:absolute;
+            left:18px;
+            top:0;
+            width:4px;
+            height:100%;
+            background:linear-gradient(to bottom,#3b82f6,#a855f7);
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <a href="/roadmap/"
+class="px-5 py-3 rounded-xl bg-purple-500/20 text-purple-400">
+Roadmap
+</a>
+
+    <!-- BLUR EFFECTS -->
+
+    <div class="bg-blur bg-blue-500 top-0 left-0 absolute"></div>
+    <div class="bg-blur bg-purple-500 bottom-0 right-0 absolute"></div>
+
+    <div class="max-w-7xl mx-auto px-6 py-10">
+
+        <!-- TOP -->
+
+        <div class="flex flex-col lg:flex-row justify-between gap-8 items-center">
+
+            <div>
+
+                <h1 class="text-6xl font-black leading-tight">
+
+                    AI Career
+                    <span class="gradient-text">
+                        Roadmap 🚀
+                    </span>
+
+                </h1>
+
+                <p class="text-gray-400 text-lg mt-5 max-w-3xl">
+
+                    Personalized AI-powered roadmap to become a
+                    Full Stack + AI Developer with industry-ready skills.
+
+                </p>
+
+            </div>
+
+            <button class="px-8 py-4 rounded-2xl bg-blue-500 hover:bg-blue-600 transition font-semibold text-lg">
+                Generate AI Roadmap
+            </button>
+
+        </div>
+
+        <!-- STATS -->
+
+        <div class="grid md:grid-cols-2 xl:grid-cols-4 gap-8 mt-14">
+
+            <div class="glass rounded-3xl p-8 text-center card-hover">
+
+                <h2 class="text-5xl font-black text-blue-400">
+                    78%
+                </h2>
+
+                <p class="text-gray-400 mt-3">
+                    Roadmap Progress
+                </p>
+
+            </div>
+
+            <div class="glass rounded-3xl p-8 text-center card-hover">
+
+                <h2 class="text-5xl font-black text-green-400">
+                    24
+                </h2>
+
+                <p class="text-gray-400 mt-3">
+                    Skills Completed
+                </p>
+
+            </div>
+
+            <div class="glass rounded-3xl p-8 text-center card-hover">
+
+                <h2 class="text-5xl font-black text-yellow-400">
+                    12
+                </h2>
+
+                <p class="text-gray-400 mt-3">
+                    Certifications
+                </p>
+
+            </div>
+
+            <div class="glass rounded-3xl p-8 text-center card-hover">
+
+                <h2 class="text-5xl font-black text-purple-400">
+                    9
+                </h2>
+
+                <p class="text-gray-400 mt-3">
+                    Projects Built
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- MAIN GRID -->
+
+        <div class="grid xl:grid-cols-3 gap-10 mt-14">
+
+            <!-- LEFT -->
+
+            <div class="xl:col-span-2 space-y-10">
+
+                <!-- ROADMAP -->
+
+                <div class="glass rounded-3xl p-10 card-hover">
+
+                    <div class="flex justify-between items-center flex-wrap gap-4">
+
+                        <div>
+
+                            <h2 class="text-4xl font-black">
+                                Learning Journey
+                            </h2>
+
+                            <p class="text-gray-400 mt-3">
+                                Structured step-by-step AI career path
+                            </p>
+
+                        </div>
+
+                        <div class="px-6 py-3 rounded-2xl bg-blue-500/20 text-blue-400 font-semibold">
+                            In Progress
+                        </div>
+
+                    </div>
+
+                    <!-- TIMELINE -->
+
+                    <div class="relative timeline mt-14 space-y-12">
+
+                        <!-- ITEM -->
+
+                        <div class="relative pl-16">
+
+                            <div class="absolute left-0 top-2 w-10 h-10 rounded-full bg-blue-500 flex items-center justify-center font-bold">
+                                ✓
+                            </div>
+
+                            <div class="glass rounded-3xl p-8">
+
+                                <div class="flex justify-between items-center flex-wrap gap-4">
+
+                                    <h3 class="text-3xl font-bold">
+                                        Python Fundamentals
+                                    </h3>
+
+                                    <span class="text-green-400 font-semibold">
+                                        Completed
+                                    </span>
+
+                                </div>
+
+                                <p class="text-gray-400 mt-5 leading-relaxed">
+
+                                    Variables, loops, functions, OOPs,
+                                    file handling and advanced Python concepts.
+
+                                </p>
+
+                                <div class="w-full h-3 bg-gray-800 rounded-full mt-6">
+
+                                    <div class="h-3 w-full bg-green-500 rounded-full"></div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <!-- ITEM -->
+
+                        <div class="relative pl-16">
+
+                            <div class="absolute left-0 top-2 w-10 h-10 rounded-full bg-yellow-500 flex items-center justify-center font-bold">
+                                2
+                            </div>
+
+                            <div class="glass rounded-3xl p-8">
+
+                                <div class="flex justify-between items-center flex-wrap gap-4">
+
+                                    <h3 class="text-3xl font-bold">
+                                        Django Full Stack
+                                    </h3>
+
+                                    <span class="text-yellow-400 font-semibold">
+                                        Ongoing
+                                    </span>
+
+                                </div>
+
+                                <p class="text-gray-400 mt-5 leading-relaxed">
+
+                                    Authentication, APIs, deployment,
+                                    dashboards and AI integration.
+
+                                </p>
+
+                                <div class="w-full h-3 bg-gray-800 rounded-full mt-6">
+
+                                    <div class="h-3 w-[75%] bg-yellow-500 rounded-full"></div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <!-- ITEM -->
+
+                        <div class="relative pl-16">
+
+                            <div class="absolute left-0 top-2 w-10 h-10 rounded-full bg-purple-500 flex items-center justify-center font-bold">
+                                3
+                            </div>
+
+                            <div class="glass rounded-3xl p-8">
+
+                                <div class="flex justify-between items-center flex-wrap gap-4">
+
+                                    <h3 class="text-3xl font-bold">
+                                        AI + Machine Learning
+                                    </h3>
+
+                                    <span class="text-purple-400 font-semibold">
+                                        Upcoming
+                                    </span>
+
+                                </div>
+
+                                <p class="text-gray-400 mt-5 leading-relaxed">
+
+                                    ML models, NLP, AI APIs,
+                                    recommendation systems and automation.
+
+                                </p>
+
+                                <div class="w-full h-3 bg-gray-800 rounded-full mt-6">
+
+                                    <div class="h-3 w-[35%] bg-purple-500 rounded-full"></div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <!-- ITEM -->
+
+                        <div class="relative pl-16">
+
+                            <div class="absolute left-0 top-2 w-10 h-10 rounded-full bg-pink-500 flex items-center justify-center font-bold">
+                                4
+                            </div>
+
+                            <div class="glass rounded-3xl p-8">
+
+                                <div class="flex justify-between items-center flex-wrap gap-4">
+
+                                    <h3 class="text-3xl font-bold">
+                                        Cloud & DevOps
+                                    </h3>
+
+                                    <span class="text-pink-400 font-semibold">
+                                        Pending
+                                    </span>
+
+                                </div>
+
+                                <p class="text-gray-400 mt-5 leading-relaxed">
+
+                                    AWS, Docker, CI/CD,
+                                    GitHub Actions and deployment pipelines.
+
+                                </p>
+
+                                <div class="w-full h-3 bg-gray-800 rounded-full mt-6">
+
+                                    <div class="h-3 w-[10%] bg-pink-500 rounded-full"></div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- PROJECTS -->
+
+                <div class="glass rounded-3xl p-10 card-hover">
+
+                    <h2 class="text-4xl font-black">
+                        Recommended Projects
+                    </h2>
+
+                    <div class="grid md:grid-cols-2 gap-8 mt-10">
+
+                        <div class="glass rounded-3xl p-8">
+
+                            <div class="text-5xl">
+                                🤖
+                            </div>
+
+                            <h3 class="text-2xl font-bold mt-6">
+                                AI Assistant
+                            </h3>
+
+                            <p class="text-gray-400 mt-4">
+
+                                Build a Jarvis-style AI assistant with voice and chat support.
+
+                            </p>
+
+                        </div>
+
+                        <div class="glass rounded-3xl p-8">
+
+                            <div class="text-5xl">
+                                📄
+                            </div>
+
+                            <h3 class="text-2xl font-bold mt-6">
+                                Resume Analyzer
+                            </h3>
+
+                            <p class="text-gray-400 mt-4">
+
+                                AI-powered ATS resume analyzer using Gemini AI.
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- RIGHT -->
+
+            <div class="space-y-10">
+
+                <!-- WEEKLY GOALS -->
+
+                <div class="glass rounded-3xl p-8 card-hover">
+
+                    <h2 class="text-3xl font-black">
+                        Weekly Goals 🎯
+                    </h2>
+
+                    <div class="space-y-6 mt-8">
+
+                        <div class="flex items-center gap-4">
+
+                            <input type="checkbox" checked class="w-6 h-6">
+
+                            <span class="line-through text-gray-400">
+                                Complete Django Authentication
+                            </span>
+
+                        </div>
+
+                        <div class="flex items-center gap-4">
+
+                            <input type="checkbox" checked class="w-6 h-6">
+
+                            <span class="line-through text-gray-400">
+                                Build Dashboard UI
+                            </span>
+
+                        </div>
+
+                        <div class="flex items-center gap-4">
+
+                            <input type="checkbox" class="w-6 h-6">
+
+                            <span>
+                                Deploy PrepOrbit on Render
+                            </span>
+
+                        </div>
+
+                        <div class="flex items-center gap-4">
+
+                            <input type="checkbox" class="w-6 h-6">
+
+                            <span>
+                                Learn Docker Basics
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- AI INSIGHT -->
+
+                <div class="glass rounded-3xl p-8 card-hover">
+
+                    <div class="text-5xl">
+                        🤖
+                    </div>
+
+                    <h2 class="text-3xl font-black mt-6">
+                        AI Suggestion
+                    </h2>
+
+                    <p class="text-gray-400 mt-6 leading-relaxed">
+
+                        Focus on backend development and deployment skills.
+                        Your AI + Full Stack combination has high placement potential.
+
+                    </p>
+
+                </div>
+
+                <!-- CERTIFICATIONS -->
+
+                <div class="glass rounded-3xl p-8 card-hover">
+
+                    <h2 class="text-3xl font-black">
+                        Certifications 🏆
+                    </h2>
+
+                    <div class="space-y-6 mt-8">
+
+                        <div class="glass rounded-2xl p-5">
+
+                            <h3 class="font-bold text-lg">
+                                Python Programming
+                            </h3>
+
+                            <p class="text-gray-400 mt-2">
+                                Completed
+                            </p>
+
+                        </div>
+
+                        <div class="glass rounded-2xl p-5">
+
+                            <h3 class="font-bold text-lg">
+                                Data Science Internship
+                            </h3>
+
+                            <p class="text-gray-400 mt-2">
+                                CodeAlpha
+                            </p>
+
+                        </div>
+
+                        <div class="glass rounded-2xl p-5">
+
+                            <h3 class="font-bold text-lg">
+                                AI Fundamentals
+                            </h3>
+
+                            <p class="text-gray-400 mt-2">
+                                In Progress
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

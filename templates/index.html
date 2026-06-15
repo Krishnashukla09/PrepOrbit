@@ -1,1 +1,452 @@
-<h1>Welcome to PrepOrbit 🚀</h1>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>PrepOrbit - AI Career Assistant</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body{
+            background: #050816;
+            overflow-x: hidden;
+            color: white;
+        }
+
+        html{
+            scroll-behavior: smooth;
+        }
+
+        .hero-bg{
+            background:
+            radial-gradient(circle at top left, rgba(59,130,246,0.25), transparent 35%),
+            radial-gradient(circle at bottom right, rgba(168,85,247,0.2), transparent 35%),
+            #050816;
+        }
+
+        .glass{
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .glow{
+            box-shadow: 0 0 50px rgba(59,130,246,0.35);
+        }
+
+        .floating{
+            animation: float 4s ease-in-out infinite;
+        }
+
+        @keyframes float{
+            0%{
+                transform: translateY(0px);
+            }
+            50%{
+                transform: translateY(-20px);
+            }
+            100%{
+                transform: translateY(0px);
+            }
+        }
+
+        .typing{
+            overflow: hidden;
+            white-space: nowrap;
+            border-right: 3px solid #3b82f6;
+            width: 0;
+            animation: typing 4s steps(40,end) forwards,
+                       blink 1s infinite;
+        }
+
+        @keyframes typing{
+            from{
+                width: 0;
+            }
+
+            to{
+                width: 100%;
+            }
+        }
+
+        @keyframes blink{
+            50%{
+                border-color: transparent;
+            }
+        }
+
+    </style>
+</head>
+
+<body class="hero-bg">
+
+    <!-- NAVBAR -->
+
+    <nav class="fixed top-0 left-0 w-full z-50 border-b border-gray-800 bg-black/30 backdrop-blur-lg">
+
+        <div class="max-w-7xl mx-auto flex justify-between items-center px-8 py-5">
+
+            <h1 class="text-4xl font-black text-blue-400">
+                PrepOrbit
+            </h1>
+
+            <div class="hidden md:flex items-center gap-10 text-lg">
+
+                <a href="#" class="hover:text-blue-400 transition">
+                    Home
+                </a>
+
+                <a href="#features" class="hover:text-blue-400 transition">
+                    Features
+                </a>
+
+                <a href="#about" class="hover:text-blue-400 transition">
+                    About
+                </a>
+
+                <a href="/login/" class="btn">
+                Get Started
+                </a>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+    <!-- HERO SECTION -->
+
+    <section class="min-h-screen flex items-center justify-center px-6 pt-32">
+
+        <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-20 items-center">
+
+            <!-- LEFT CONTENT -->
+
+            <div>
+
+                <div class="inline-block px-5 py-2 rounded-full border border-blue-500 text-blue-400 mb-8">
+                    🚀 AI Powered Career Growth Platform
+                </div>
+
+                <h1 class="text-6xl md:text-7xl font-black leading-tight">
+
+                    Build Your
+                    <span class="text-blue-400">
+                        Dream Career
+                    </span>
+
+                    With AI
+
+                </h1>
+
+                <div class="mt-8 text-2xl text-gray-300 h-12 overflow-hidden">
+
+                    <div class="typing">
+                        Resume Analysis • Interview Prep • Career Roadmaps
+                    </div>
+
+                </div>
+
+                <p class="mt-10 text-gray-400 text-xl leading-relaxed max-w-2xl">
+
+                    PrepOrbit helps students and professionals improve resumes,
+                    crack interviews, learn in-demand skills, and build
+                    personalized AI-powered career roadmaps.
+
+                </p>
+
+                <div class="mt-12 flex flex-wrap gap-6">
+
+                    <a href="/login/"
+                       class="bg-blue-500 hover:bg-blue-600 px-10 py-5 rounded-2xl text-lg font-bold transition duration-300 glow">
+
+                        Get Started
+
+                    </a>
+
+                    <a href="#features"
+                       class="border border-gray-600 hover:bg-gray-800 px-10 py-5 rounded-2xl text-lg transition duration-300">
+
+                        Explore Features
+
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- RIGHT SIDE -->
+
+            <div class="relative flex justify-center">
+
+                <div class="glass rounded-[40px] p-10 glow floating w-full max-w-lg">
+
+                    <div class="space-y-6">
+
+                        <div class="bg-black/30 p-6 rounded-3xl border border-gray-700">
+
+                            <h2 class="text-2xl font-bold text-blue-400">
+                                ATS Resume Score
+                            </h2>
+
+                            <div class="text-7xl font-black mt-4">
+                                92%
+                            </div>
+
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-5">
+
+                            <div class="bg-black/30 p-6 rounded-3xl border border-gray-700">
+
+                                <h3 class="text-gray-400">
+                                    Interviews
+                                </h3>
+
+                                <p class="text-4xl font-bold mt-3 text-green-400">
+                                    120+
+                                </p>
+
+                            </div>
+
+                            <div class="bg-black/30 p-6 rounded-3xl border border-gray-700">
+
+                                <h3 class="text-gray-400">
+                                    Skills
+                                </h3>
+
+                                <p class="text-4xl font-bold mt-3 text-purple-400">
+                                    48
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                        <div class="bg-black/30 p-6 rounded-3xl border border-gray-700">
+
+                            <h2 class="text-2xl font-bold text-pink-400">
+                                AI Suggestions
+                            </h2>
+
+                            <ul class="mt-5 space-y-3 text-gray-300">
+
+                                <li>
+                                    ✔ Add Docker & Kubernetes
+                                </li>
+
+                                <li>
+                                    ✔ Improve project descriptions
+                                </li>
+
+                                <li>
+                                    ✔ Add measurable achievements
+                                </li>
+
+                            </ul>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- FEATURES -->
+
+    <section id="features" class="py-28 px-6">
+
+        <div class="max-w-7xl mx-auto">
+
+            <h2 class="text-5xl md:text-6xl font-black text-center mb-20">
+
+                Powerful Features
+
+            </h2>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-10">
+
+                <!-- CARD 1 -->
+
+                <div class="glass rounded-3xl p-10 hover:scale-105 transition duration-300">
+
+                    <div class="text-6xl mb-6">
+                        📄
+                    </div>
+
+                    <h3 class="text-3xl font-bold text-blue-400">
+                        Resume Analyzer
+                    </h3>
+
+                    <p class="text-gray-400 mt-6 leading-relaxed text-lg">
+
+                        Analyze resumes using AI-powered ATS scoring and receive
+                        detailed improvement suggestions.
+
+                    </p>
+
+                </div>
+
+                <!-- CARD 2 -->
+
+                <div class="glass rounded-3xl p-10 hover:scale-105 transition duration-300">
+
+                    <div class="text-6xl mb-6">
+                        🎤
+                    </div>
+
+                    <h3 class="text-3xl font-bold text-green-400">
+                        Interview Prep
+                    </h3>
+
+                    <p class="text-gray-400 mt-6 leading-relaxed text-lg">
+
+                        Practice technical and HR interview questions with
+                        intelligent AI feedback.
+
+                    </p>
+
+                </div>
+
+                <!-- CARD 3 -->
+
+                <div class="glass rounded-3xl p-10 hover:scale-105 transition duration-300">
+
+                    <div class="text-6xl mb-6">
+                        🛣️
+                    </div>
+
+                    <h3 class="text-3xl font-bold text-purple-400">
+                        Career Roadmaps
+                    </h3>
+
+                    <p class="text-gray-400 mt-6 leading-relaxed text-lg">
+
+                        Get personalized learning paths for Web Development,
+                        AI, Data Science, Cloud Computing and more.
+
+                    </p>
+
+                </div>
+
+                <!-- CARD 4 -->
+
+                <div class="glass rounded-3xl p-10 hover:scale-105 transition duration-300">
+
+                    <div class="text-6xl mb-6">
+                        📊
+                    </div>
+
+                    <h3 class="text-3xl font-bold text-yellow-400">
+                        Skill Tracking
+                    </h3>
+
+                    <p class="text-gray-400 mt-6 leading-relaxed text-lg">
+
+                        Monitor your learning progress and improve your career
+                        preparation journey.
+
+                    </p>
+
+                </div>
+
+                <!-- CARD 5 -->
+
+                <div class="glass rounded-3xl p-10 hover:scale-105 transition duration-300">
+
+                    <div class="text-6xl mb-6">
+                        🤖
+                    </div>
+
+                    <h3 class="text-3xl font-bold text-pink-400">
+                        AI Guidance
+                    </h3>
+
+                    <p class="text-gray-400 mt-6 leading-relaxed text-lg">
+
+                        Smart AI recommendations based on your skills,
+                        interests, and career goals.
+
+                    </p>
+
+                </div>
+
+                <!-- CARD 6 -->
+
+                <div class="glass rounded-3xl p-10 hover:scale-105 transition duration-300">
+
+                    <div class="text-6xl mb-6">
+                        🌐
+                    </div>
+
+                    <h3 class="text-3xl font-bold text-cyan-400">
+                        Modern Dashboard
+                    </h3>
+
+                    <p class="text-gray-400 mt-6 leading-relaxed text-lg">
+
+                        Beautiful futuristic dashboard with analytics,
+                        progress tracking, and AI insights.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ABOUT -->
+
+    <section id="about" class="py-28 px-6">
+
+        <div class="max-w-6xl mx-auto text-center">
+
+            <h2 class="text-5xl font-black mb-10">
+                About PrepOrbit
+            </h2>
+
+            <p class="text-gray-400 text-xl leading-loose">
+
+                PrepOrbit is an AI-powered career assistant platform designed
+                to help students and professionals improve employability,
+                optimize resumes, prepare for interviews, and learn modern
+                industry skills through intelligent recommendations and
+                personalized career guidance.
+
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- FOOTER -->
+
+    <footer class="border-t border-gray-800 py-10 text-center text-gray-500">
+
+        © 2026 PrepOrbit • Personalized AI Career Assistant
+
+    </footer>
+
+</body>
+</html>
