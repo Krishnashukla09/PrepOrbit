@@ -294,7 +294,7 @@ Passionate about:
 
 # ⭐ Vision
 
-*"Empowering students with AI-driven career guidance, personalized learning paths, and intelligent preparation tools to help them achieve their dream careers."*
+*"Empowering students with AI-driven career guidance, personalized learning paths to help them achieve their dream careers."*
 
 ---
 
